@@ -1,0 +1,83 @@
+@import "../../styles/variables";
+@import "../../styles/mixins";
+
+.product-card {
+  @include bordered(1px, $text-color);
+  padding-top: 1rem;
+  box-shadow: $card-shadow;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  cursor: pointer;
+
+  img {
+    width: 100%;
+    max-width: 200px;
+    transition: all 0.5s ease;
+  }
+
+  .rating {
+    color: sandybrown;
+    font-size: 0.8rem;
+    letter-spacing: 1.2px;
+  }
+
+  .title {
+    font-size: 1.1rem;
+    margin: 0.6rem 0;
+  }
+
+  .price {
+    font-weight: bold;
+    font-size: 1.5rem;
+    color: #6366f1;
+  }
+
+  .btn {
+    background-color: $primary-color;
+    width: auto; /* chỉ vừa nội dung */
+    margin-top: 1rem;
+    margin-bottom: 2rem;
+    padding: 0.6rem 0;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+    margin-right: auto; /* đẩy sang trái */
+    color: orange;
+    &:hover {
+      color: #eee;
+    }
+
+    &.added {
+      color: green;
+    }
+  }
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+
+    img {
+      transform: scale(1.05);
+    }
+  }
+}
+
+.badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.productDetail_content {
+  max-width: 30vw; // hoặc 800px tùy bạn muốn nhỏ bao nhiêu
+  margin: 0 auto; // căn giữa
+  padding: 80px 1rem 1rem; // 80px để tránh bị header che
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  text-align: center;
+  box-shadow: 0 4px 6px rgba(255, 165, 0, 0.5); /* màu cam, opacity 0.5 */
+
+  @media (max-width: 399px) {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,13 @@
+@mixin bordered($size, $color) {
+  border: $size solid $color;
+}
+
+@mixin bordered($width, $color) {
+  border: $width solid $color;
+}
+
+@mixin flex($justify, $align) {
+  display: flex;
+  justify-content: $justify;
+  align-items: $align;
+}
